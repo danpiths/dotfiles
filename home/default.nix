@@ -10,7 +10,7 @@
   lib,
   ...
 }: let
-  packages = import ./packages.nix {inherit pkgs inputs nurPkgs;};
+  packages = import ./packages.nix {inherit pkgs nurPkgs;};
   zshPath = "${pkgs.zsh}/bin/zsh";
 in {
   imports = [
@@ -31,7 +31,7 @@ in {
       homeDirectory
       ;
     file = {
-      # Link live configuration directly; Forge and Claude skills use recursive merges.
+      # Link live configuration directly; Claude skills use a recursive merge.
       ".zsh_history" = {
         source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/zsh/zsh_history";
       };
@@ -40,22 +40,6 @@ in {
       };
       ".config/karabiner" = {
         source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
-      };
-      ".config/forgecode/.forge.toml" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/forgecode/forge.toml";
-      };
-      ".config/forgecode/.mcp.json" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/agent-harness/mcp.json";
-      };
-      ".config/forgecode/AGENTS.md" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/agent-harness/AGENTS.md";
-      };
-      ".config/forgecode/permissions.yaml" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/forgecode/permissions.yaml";
-      };
-      ".config/forgecode/skills" = {
-        source = ../files/agent-harness/skills;
-        recursive = true;
       };
       ".codex/AGENTS.md" = {
         source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/agent-harness/AGENTS.md";

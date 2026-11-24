@@ -1,20 +1,7 @@
 {
   pkgs,
   nurPkgs,
-  inputs,
 }: let
-  forgecode = pkgs.stdenvNoCC.mkDerivation {
-    pname = "forgecode";
-    version = "bin";
-    src = inputs.forgecode-bin;
-    dontUnpack = true;
-    installPhase = ''
-      mkdir -p $out/bin
-      cp $src $out/bin/forge
-      chmod +x $out/bin/forge
-    '';
-  };
-
   nixTools = with pkgs; [
     graphite-cli
     croc
@@ -30,7 +17,6 @@
     gleam
     bruno
     gum
-    forgecode
     fladder
     orbstack
     kubernetes-helm

@@ -56,7 +56,6 @@ in {
   '';
 
   initContent = ''
-    export FORGE_CONFIG="${homeDirectory}/.config/forgecode"
     export HISTORY_IGNORE=":*"
     export PATH="${homeDirectory}/go/bin:$HOME/.local/bin:$PATH"
 
@@ -95,25 +94,6 @@ in {
     else
         export APPEARANCE="light"
     fi
-
-    # Terminal integrations must not run during headless environment probes.
-    if [[ -t 0 && -t 1 ]]; then
-        if [[ -z "$_FORGE_PLUGIN_LOADED" ]]; then
-            eval "$(forge zsh plugin)"
-        fi
-        if [[ -z "$_FORGE_THEME_LOADED" ]]; then
-            eval "$(forge zsh theme)"
-        fi
-    fi
-
-    # Keep Forge output visible when zle reset-prompt redraws a multi-line prompt.
-    function _forge_reset() {
-        BUFFER=""
-        CURSOR=0
-        zle -I
-        printf '\n\n'
-        zle reset-prompt
-    }
   '';
 
   oh-my-zsh = {
