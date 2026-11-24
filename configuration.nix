@@ -150,6 +150,7 @@ in {
     ];
 
     casks = [
+      "claude-code"
       "driceroland/tap/search"
       "t3-code@nightly"
       "grok-bot"
