@@ -33,7 +33,31 @@
     ];
   };
 
-  codex.enable = true;
+  # Shared MCP servers for Claude Code and Codex. Sign-in tokens stay in each
+  # harness's own local storage.
+  mcp = {
+    enable = true;
+    servers = {
+      linear.url = "https://mcp.linear.app/mcp";
+      wispr-flow.url = "https://api.wisprflow.ai/connect/mcp";
+    };
+  };
+
+  # Claude Code is installed by Homebrew, so this module only delivers the shared
+  # MCP servers (as a generated personal plugin).
+  claude-code = {
+    enable = true;
+    package = null;
+    enableMcpIntegration = true;
+  };
+
+  # Codex and its desktop app write to config.toml, so the declared MCP servers
+  # are merged into it during activation instead of replacing the file.
+  codex = {
+    enable = true;
+    enableMcpIntegration = true;
+    mutableSettings = true;
+  };
 
   lazygit = {
     enable = true;
