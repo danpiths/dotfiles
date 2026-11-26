@@ -44,11 +44,19 @@
   };
 
   # Claude Code is installed by Homebrew, so this module only delivers the shared
-  # MCP servers (as a generated personal plugin).
+  # MCP servers (as a generated personal plugin) and settings. Claude Code writes
+  # to settings.json itself, so the declared settings are merged into it during
+  # activation instead of replacing the file.
   claude-code = {
     enable = true;
     package = null;
     enableMcpIntegration = true;
+    mutableSettings = true;
+    settings = {
+      theme = "auto";
+      # Subagents may not spawn their own subagents.
+      env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH = "1";
+    };
   };
 
   # Codex and its desktop app write to config.toml, so the declared MCP servers

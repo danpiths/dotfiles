@@ -31,7 +31,8 @@ in {
       homeDirectory
       ;
     file = {
-      # Link live configuration directly; Claude skills use a recursive merge.
+      # Link live configuration directly. Agent instructions and skills are copied
+      # into the store; Claude skills use a recursive merge.
       ".zsh_history" = {
         source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/zsh/zsh_history";
       };
@@ -42,10 +43,10 @@ in {
         source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
       };
       ".codex/AGENTS.md" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/agent-harness/AGENTS.md";
+        source = ../files/agent-harness/AGENTS.md;
       };
       ".claude/CLAUDE.md" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/agent-harness/AGENTS.md";
+        source = ../files/agent-harness/AGENTS.md;
       };
       ".claude/skills" = {
         source = ../files/agent-harness/skills;
