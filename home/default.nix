@@ -30,34 +30,51 @@ in {
       stateVersion
       homeDirectory
       ;
-    file = {
-      # Link live configuration directly. Agent instructions and skills are copied
-      # into the store; Claude skills use a recursive merge.
-      ".zsh_history" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/zsh/zsh_history";
-      };
-      ".config/graphite" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/graphite";
-      };
-      ".config/karabiner" = {
-        source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
-      };
-      ".codex/AGENTS.md" = {
-        source = ../files/agent-harness/AGENTS.md;
-      };
-      ".claude/CLAUDE.md" = {
-        source = ../files/agent-harness/AGENTS.md;
-      };
-      ".claude/skills" = {
-        source = ../files/agent-harness/skills;
-        recursive = true;
-      };
-    } // lib.mapAttrs' (name: _: {
-      name = ".codex/skills/${name}";
-      value = {
-        source = ../files/agent-harness/skills + "/${name}";
-      };
-    }) (builtins.readDir ../files/agent-harness/skills);
+    file =
+      {
+        # Link live configuration directly. Agent instructions and skills are copied
+        # into the store; Claude skills use a recursive merge.
+        ".zsh_history" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/zsh/zsh_history";
+        };
+        ".config/graphite" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/graphite";
+        };
+        ".config/karabiner" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
+        };
+        ".t3/userdata/settings.json" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/t3/userdata/settings.json";
+          force = true;
+        };
+        ".t3/userdata/client-settings.json" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/t3/userdata/client-settings.json";
+          force = true;
+        };
+        ".t3/userdata/keybindings.json" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/t3/userdata/keybindings.json";
+          force = true;
+        };
+        ".t3/workflows" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/t3/workflows";
+        };
+        ".codex/AGENTS.md" = {
+          source = ../files/agent-harness/AGENTS.md;
+        };
+        ".claude/CLAUDE.md" = {
+          source = ../files/agent-harness/AGENTS.md;
+        };
+        ".claude/skills" = {
+          source = ../files/agent-harness/skills;
+          recursive = true;
+        };
+      }
+      // lib.mapAttrs' (name: _: {
+        name = ".codex/skills/${name}";
+        value = {
+          source = ../files/agent-harness/skills + "/${name}";
+        };
+      }) (builtins.readDir ../files/agent-harness/skills);
 
     sessionVariables = {
       MAKEFLAGS = "SHELL=${zshPath}";
