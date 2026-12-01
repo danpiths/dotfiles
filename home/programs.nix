@@ -56,6 +56,9 @@
       theme = "auto";
       # Subagents may not spawn their own subagents.
       env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH = "1";
+      # Subagents default to Sonnet. A model passed on the spawn call or set in
+      # an agent definition still wins, and forks inherit the parent's model.
+      env.CLAUDE_CODE_SUBAGENT_MODEL = "sonnet";
     };
   };
 
