@@ -43,6 +43,9 @@ in {
         ".config/karabiner" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
         };
+        ".config/rex" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/rex";
+        };
         ".t3/userdata/settings.json" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/t3/userdata/settings.json";
           force = true;
