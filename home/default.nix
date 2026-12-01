@@ -73,7 +73,7 @@ in {
         };
       }
       // lib.mapAttrs' (name: _: {
-        name = ".codex/skills/${name}";
+        name = ".agents/skills/${name}";
         value = {
           source = ../files/agent-harness/skills + "/${name}";
         };
