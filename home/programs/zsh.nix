@@ -59,6 +59,11 @@ in {
     export HISTORY_IGNORE=":*"
     export PATH="${homeDirectory}/go/bin:$HOME/.local/bin:$PATH"
 
+    # Rex puts its bin dir on PATH in its terminals, but nix-darwin resets PATH
+    # to a fixed list at shell startup. Put it back first so `rex` matches the
+    # running server.
+    if [ -n "$REX_BIN_DIR" ]; then export PATH="$REX_BIN_DIR:$PATH"; fi
+
     # gum styling from Stylix's active Base16 theme
     export COLOR_BASE="${gumColors.base00}"
     export COLOR_SURFACE="${gumColors.base01}"
