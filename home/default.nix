@@ -43,6 +43,16 @@ in {
         ".config/karabiner" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/karabiner";
         };
+        # Rex only puts `rex` on PATH in its own terminals. This makes it
+        # available to agents launched elsewhere, such as from T3 Code.
+        ".local/bin/rex" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex";
+        };
+        # The T3 Code app writes this shim, which runs the app's own bundled CLI,
+        # so `t3` always matches the installed app.
+        ".local/bin/t3" = {
+          source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.t3/bin/t3";
+        };
         ".config/rex" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/rex";
         };
