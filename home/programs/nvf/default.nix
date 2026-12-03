@@ -32,15 +32,6 @@
       sha256 = "sha256-/k/vl22LDq44xut/XW7K9uLxpMNt3vOG7pD02lYRa18";
     };
   };
-  vim-tmux-navigator = pkgs.vimUtils.buildVimPlugin {
-    name = "vim-tmux-navigator";
-    src = pkgs.fetchFromGitHub {
-      owner = "christoomey";
-      repo = "vim-tmux-navigator";
-      rev = "master";
-      sha256 = "sha256-IEPnr/GdsAnHzdTjFnXCuMyoNLm3/Jz4cBAM0AJBrj8";
-    };
-  };
 in {
   enable = true;
   defaultEditor = true;
@@ -76,9 +67,6 @@ in {
       };
       luadev = {
         package = luadev-nvim;
-      };
-      vim-tmux-navigator = {
-        package = vim-tmux-navigator;
       };
       persistent-breakpoints = {
         package = persistent-breakpoints-nvim;
@@ -169,6 +157,37 @@ in {
         enable = true;
       };
     };
+
+    # ctrl+hjkl moves between nvim splits and, at nvim's edge, between tmux or
+    # Rex panes. tmux's vim-tmux-navigator plugin and Rex's init.lua both send
+    # ctrl+hjkl through to nvim instead of moving panes themselves.
+    luaConfigRC.pane-navigation = ''
+      local function navigate(wincmd, tmux_flag, rex_direction)
+        -- Floating windows aren't part of the split layout, so look from the
+        -- split they're attached to. The snacks explorer is floating windows
+        -- drawn over a placeholder split.
+        local from = vim.api.nvim_get_current_win()
+        local config = vim.api.nvim_win_get_config(from)
+        if config.relative == "win" then
+          from = config.win
+        end
+        local target = vim.api.nvim_win_call(from, function() return vim.fn.winnr(wincmd) end)
+        if target ~= vim.fn.win_id2win(from) then
+          vim.cmd(target .. "wincmd w")
+          return
+        end
+        if vim.env.TMUX then
+          vim.system({ "tmux", "select-pane", tmux_flag })
+        elseif vim.env.REX_BLOCK then
+          vim.system({ "rex", "focus", rex_direction })
+        end
+      end
+
+      vim.keymap.set("n", "<C-h>", function() navigate("h", "-L", "left") end, { desc = "move to left split or pane" })
+      vim.keymap.set("n", "<C-j>", function() navigate("j", "-D", "down") end, { desc = "move to lower split or pane" })
+      vim.keymap.set("n", "<C-k>", function() navigate("k", "-U", "up") end, { desc = "move to upper split or pane" })
+      vim.keymap.set("n", "<C-l>", function() navigate("l", "-R", "right") end, { desc = "move to right split or pane" })
+    '';
 
     luaConfigRC.breakpoints-picker = ''
       function _G.pick_breakpoints()
@@ -340,7 +359,15 @@ in {
           cursor_line_only = true;
         };
       };
-      oil-nvim.enable = true;
+      oil-nvim = {
+        enable = true;
+        # Leave ctrl+h/l to pane navigation (pane-navigation above). They
+        # opened a horizontal split and refreshed the listing.
+        setupOpts.keymaps = {
+          "<C-h>" = false;
+          "<C-l>" = false;
+        };
+      };
 
       preview.markdownPreview = {
         enable = true;
