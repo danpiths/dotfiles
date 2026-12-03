@@ -12,7 +12,15 @@
     input.enabled = true;
     lazygit.enabled = true;
     notify.enabled = true;
-    picker.enabled = true;
+    picker = {
+      enabled = true;
+      # Leave ctrl+j/k in the explorer's file list to pane navigation
+      # (pane-navigation in default.nix). They moved the cursor, like j/k.
+      sources.explorer.win.list.keys = {
+        "<c-j>" = false;
+        "<c-k>" = false;
+      };
+    };
     quickfile.enabled = true;
     scope.enabled = true;
     scratch.enabled = true;
