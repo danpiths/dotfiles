@@ -125,7 +125,6 @@ in {
       "fd"
       "flyctl"
       "gh"
-      "git-delta"
       "git-filter-repo"
       "git-who"
       "gnupg"

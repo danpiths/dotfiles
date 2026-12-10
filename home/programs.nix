@@ -70,9 +70,64 @@
     mutableSettings = true;
   };
 
-  lazygit = {
+  # Only here so delta can write its settings into git config. The package stays
+  # null so macOS keeps using the system git, and ~/.gitconfig stays hand-managed.
+  git = {
     enable = true;
-    settings.git.overrideGpg = true;
+    package = null;
+    settings.merge.conflictStyle = "zdiff3";
+    # Delta's git integration only covers diff, log, show, and blame.
+    settings.pager.stash = "${config.programs.delta.package}/bin/delta";
+    settings.pager.grep = "${config.programs.delta.package}/bin/delta";
+  };
+
+  delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      line-numbers = true;
+      # One plain "file:line: context" line per hunk instead of a boxed header.
+      hunk-header-style = "file line-number syntax";
+      hunk-header-decoration-style = "none";
+      syntax-theme = {
+        latte = "Catppuccin Latte";
+        frappe = "Catppuccin Frappe";
+        macchiato = "Catppuccin Macchiato";
+        mocha = "Catppuccin Mocha";
+      }.${catppuccinTheme};
+    };
+  };
+
+  lazygit = let
+    # Lazygit fills in {{colorScheme}} with dark or light based on the terminal
+    # background. Navigate doesn't work inside lazygit and line numbers crowd
+    # its narrow panes, so both are turned off here even though git config turns
+    # them on for the CLI. The file header names each file, which matters when
+    # a commit's diff spans several, so the hunk headers leave the file name out.
+    # The hyperlinks make each hunk header's line number clickable to open that
+    # line in the editor.
+    delta = "${config.programs.delta.package}/bin/delta --{{colorScheme}} --paging=never --features='-navigate -line-numbers' --hunk-header-style='line-number syntax' --hyperlinks --hyperlinks-file-link-format=\"lazygit-edit://{path}:{line}\"";
+  in {
+    enable = true;
+    settings.git = {
+      overrideGpg = true;
+      # Cycle through these with |.
+      diffRenderers = [
+        {
+          name = "delta";
+          command = "${delta} {{if gt .width 160}}--side-by-side{{end}}";
+        }
+        {
+          name = "delta side-by-side";
+          command = "${delta} --side-by-side";
+        }
+        {
+          name = "git";
+          type = "rawGit";
+        }
+      ];
+    };
   };
 
   fzf = {
