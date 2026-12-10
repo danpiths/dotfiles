@@ -59,9 +59,13 @@ in {
           wrap_lines = true
           prompt_save_view_preferences = false
 
-          # Sends notes to the T3 thread that launched Hunk; see the hunk skill.
+          # t3-notify sends notes to the T3 thread that launched Hunk; see the
+          # hunk skill. steps moves through a walkthrough's steps with ' and ;.
           [extensions]
-          paths = ["${homeDirectory}/dotfiles/files/hunk/t3-notify.ts"]
+          paths = [
+            "${homeDirectory}/dotfiles/files/hunk/t3-notify.ts",
+            "${homeDirectory}/dotfiles/files/hunk/steps.ts",
+          ]
 
           # Enter saves a note. A raw linefeed (Ctrl+J) still inserts a newline,
           # and files/rex/init.lua maps Shift+Enter to it inside Hunk.
@@ -75,6 +79,9 @@ in {
           "hunk.review.nextNote" = "}"
           "hunk.review.previousAnnotatedHunk" = false
           "hunk.review.nextAnnotatedHunk" = false
+          # z centers the current line like nvim's zz; the hunk gap toggle moves to Z.
+          "hunk.review.alignCurrentLineCenter" = "z"
+          "hunk.review.toggleHunkGap" = "Z"
         '';
         ".config/rex" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/rex";
