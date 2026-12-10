@@ -96,6 +96,156 @@
         macchiato = "Catppuccin Macchiato";
         mocha = "Catppuccin Mocha";
       }.${catppuccinTheme};
+      # The syntax theme only colors code text. Added and removed lines get
+      # delta's stock dark or light backgrounds unless set here, and the dark
+      # ones clash with Catppuccin's bluish base. Values come from
+      # catppuccin/delta: 20% red or green over the base, 35% for emphasis.
+      minus-style = {
+        latte = "syntax #e9c4cf";
+        frappe = "syntax #544452";
+        macchiato = "syntax #4c3a4c";
+        mocha = "syntax #493447";
+      }.${catppuccinTheme};
+      minus-emph-style = {
+        latte = "bold syntax #e5a2b3";
+        frappe = "bold syntax #704f5c";
+        macchiato = "bold syntax #6a485a";
+        mocha = "bold syntax #694559";
+      }.${catppuccinTheme};
+      plus-style = {
+        latte = "syntax #cce1cd";
+        frappe = "syntax #475453";
+        macchiato = "syntax #3e4b4c";
+        mocha = "syntax #394545";
+      }.${catppuccinTheme};
+      plus-emph-style = {
+        latte = "bold syntax #b2d5ae";
+        frappe = "bold syntax #596b5e";
+        macchiato = "bold syntax #51655a";
+        mocha = "bold syntax #4e6356";
+      }.${catppuccinTheme};
+      # Line numbers, the file header, and blame rows fall back to delta's stock
+      # colors too, from catppuccin/delta as well. The decoration keeps delta's
+      # default underline and only takes Catppuccin's color.
+      line-numbers-minus-style = {
+        latte = "bold #d20f39";
+        frappe = "bold #e78284";
+        macchiato = "bold #ed8796";
+        mocha = "bold #f38ba8";
+      }.${catppuccinTheme};
+      line-numbers-plus-style = {
+        latte = "bold #40a02b";
+        frappe = "bold #a6d189";
+        macchiato = "bold #a6da95";
+        mocha = "bold #a6e3a1";
+      }.${catppuccinTheme};
+      line-numbers-zero-style = {
+        latte = "#9ca0b0";
+        frappe = "#737994";
+        macchiato = "#6e738d";
+        mocha = "#6c7086";
+      }.${catppuccinTheme};
+      line-numbers-left-style = {
+        latte = "#9ca0b0";
+        frappe = "#737994";
+        macchiato = "#6e738d";
+        mocha = "#6c7086";
+      }.${catppuccinTheme};
+      line-numbers-right-style = {
+        latte = "#9ca0b0";
+        frappe = "#737994";
+        macchiato = "#6e738d";
+        mocha = "#6c7086";
+      }.${catppuccinTheme};
+      file-style = {
+        latte = "#4c4f69";
+        frappe = "#c6d0f5";
+        macchiato = "#cad3f5";
+        mocha = "#cdd6f4";
+      }.${catppuccinTheme};
+      file-decoration-style = {
+        latte = "#9ca0b0 ul";
+        frappe = "#737994 ul";
+        macchiato = "#6e738d ul";
+        mocha = "#6c7086 ul";
+      }.${catppuccinTheme};
+      blame-palette = {
+        latte = "#eff1f5 #e6e9ef #dce0e8 #ccd0da #bcc0cc";
+        frappe = "#303446 #292c3c #232634 #414559 #51576d";
+        macchiato = "#24273a #1e2030 #181926 #363a4f #494d64";
+        mocha = "#1e1e2e #181825 #11111b #313244 #45475a";
+      }.${catppuccinTheme};
+      hunk-header-file-style = {
+        latte = "bold #4c4f69";
+        frappe = "bold #c6d0f5";
+        macchiato = "bold #cad3f5";
+        mocha = "bold #cdd6f4";
+      }.${catppuccinTheme};
+      hunk-header-line-number-style = {
+        latte = "bold #6c6f85";
+        frappe = "bold #a5adce";
+        macchiato = "bold #a5adcb";
+        mocha = "bold #a6adc8";
+      }.${catppuccinTheme};
+      # Moved lines, when git's diff.colorMoved is on.
+      map-styles = {
+        latte = "bold purple => syntax #cbb1f2, bold blue => syntax #a6c1f5, bold cyan => syntax #9dd7ef, bold yellow => syntax #eacfa9";
+        frappe = "bold purple => syntax #66597e, bold blue => syntax #505d81, bold cyan => syntax #546b7a, bold yellow => syntax #6f6860";
+        macchiato = "bold purple => syntax #5c517c, bold blue => syntax #47557b, bold cyan => syntax #4a6475, bold yellow => syntax #6a635d";
+        mocha = "bold purple => syntax #5b4e74, bold blue => syntax #445375, bold cyan => syntax #446170, bold yellow => syntax #6b635b";
+      }.${catppuccinTheme};
+      # catppuccin/delta leaves the rest at delta's stock colors, so these swap
+      # each default for its Catppuccin counterpart: purple to mauve, blue to
+      # text or overlay0, green to green, and the 256-color backgrounds to the
+      # blends above.
+      minus-empty-line-marker-style = {
+        latte = "normal #e9c4cf";
+        frappe = "normal #544452";
+        macchiato = "normal #4c3a4c";
+        mocha = "normal #493447";
+      }.${catppuccinTheme};
+      plus-empty-line-marker-style = {
+        latte = "normal #cce1cd";
+        frappe = "normal #475453";
+        macchiato = "normal #3e4b4c";
+        mocha = "normal #394545";
+      }.${catppuccinTheme};
+      whitespace-error-style = {
+        latte = "reverse #8839ef";
+        frappe = "reverse #ca9ee6";
+        macchiato = "reverse #c6a0f6";
+        mocha = "reverse #cba6f7";
+      }.${catppuccinTheme};
+      inline-hint-style = {
+        latte = "#9ca0b0";
+        frappe = "#737994";
+        macchiato = "#6e738d";
+        mocha = "#6c7086";
+      }.${catppuccinTheme};
+      grep-file-style = {
+        latte = "#8839ef";
+        frappe = "#ca9ee6";
+        macchiato = "#c6a0f6";
+        mocha = "#cba6f7";
+      }.${catppuccinTheme};
+      grep-header-file-style = {
+        latte = "#4c4f69";
+        frappe = "#c6d0f5";
+        macchiato = "#cad3f5";
+        mocha = "#cdd6f4";
+      }.${catppuccinTheme};
+      grep-line-number-style = {
+        latte = "#40a02b";
+        frappe = "#a6d189";
+        macchiato = "#a6da95";
+        mocha = "#a6e3a1";
+      }.${catppuccinTheme};
+      grep-match-word-style = {
+        latte = "bold syntax #eacfa9";
+        frappe = "bold syntax #6f6860";
+        macchiato = "bold syntax #6a635d";
+        mocha = "bold syntax #6b635b";
+      }.${catppuccinTheme};
     };
   };
 
