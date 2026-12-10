@@ -108,6 +108,7 @@ in {
 
     taps = [
       "driceroland/tap"
+      "growlyx/tap"
       "gromgit/fuse"
       "hashicorp/tap"
       "infisical/get-cli"
@@ -145,6 +146,7 @@ in {
       "yarn"
       # tapped formulae
       "gromgit/fuse/ntfs-3g-mac"
+      "growlyx/tap/tailmux"
       "libsql/sqld/sqld"
       "planetscale/tap/pscale"
     ];
