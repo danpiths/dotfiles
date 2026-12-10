@@ -53,6 +53,29 @@ in {
         ".local/bin/t3" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.t3/bin/t3";
         };
+        # Generated rather than linked so the theme follows catppuccinTheme.
+        ".config/hunk/config.toml".text = ''
+          theme = "catppuccin-${catppuccinTheme}"
+          wrap_lines = true
+          prompt_save_view_preferences = false
+
+          # Sends notes to the T3 thread that launched Hunk; see the hunk skill.
+          [extensions]
+          paths = ["${homeDirectory}/dotfiles/files/hunk/t3-notify.ts"]
+
+          # Enter saves a note. A raw linefeed (Ctrl+J) still inserts a newline,
+          # and files/rex/init.lua maps Shift+Enter to it inside Hunk.
+          [keybindings]
+          "hunk.review.saveNote" = "enter"
+          # r replies to the active note; refresh moves to R in exchange.
+          "hunk.review.replyToActiveNote" = "r"
+          "hunk.app.refresh" = "R"
+          # { and } step through notes instead of annotated hunks.
+          "hunk.review.previousNote" = "{"
+          "hunk.review.nextNote" = "}"
+          "hunk.review.previousAnnotatedHunk" = false
+          "hunk.review.nextAnnotatedHunk" = false
+        '';
         ".config/rex" = {
           source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/files/rex";
         };

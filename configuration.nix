@@ -130,6 +130,7 @@ in {
       "gnupg"
       "graphviz"
       "htop"
+      "hunk"
       "librdkafka"
       "lua"
       "mysql-client@8.0"
