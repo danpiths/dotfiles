@@ -329,9 +329,14 @@ in {
 
     theme = {
       enable = true;
-      name = "catppuccin";
-      style = "${catppuccinTheme}";
-      transparent = true;
+      default = "catppuccin";
+      themes.catppuccin = {
+        enable = true;
+        setupOpts = {
+          style = "${catppuccinTheme}";
+          transparent = true;
+        };
+      };
     };
 
     treesitter = {
